@@ -1,0 +1,25 @@
+# Local generated reports & archived project files
+outputs/
+
+# Local AI / browser tool state directories
+.claude/
+.playwright-cli/
+.playwright-mcp/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & local env
+.env
+.env.*
+
+# Office / OS temp files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.DS_Store
+Thumbs.db
+desktop.ini

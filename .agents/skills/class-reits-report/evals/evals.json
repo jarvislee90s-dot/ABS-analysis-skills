@@ -1,0 +1,97 @@
+{
+  "skill": "class-reits-report",
+  "cases": [
+    {
+      "id": "case-l2-normal",
+      "name": "非标层履约支持的类REITs（正常）",
+      "input": "某能源基础设施类REITs跟踪评级报告.pdf",
+      "expected": {
+        "gate": "L2",
+        "figures": ["structure", "spv", "cashflow", "valves"],
+        "tables": ["layers", "ops", "income", "dscr", "exit"],
+        "rating": "5+",
+        "coefficient": 67,
+        "checks": "check_report.py 退出码 0"
+      }
+    },
+    {
+      "id": "case-debts-full-sufficient",
+      "name": "被保障债权全覆盖且金额充足",
+      "input": "某绿色能源类REITs（案例B）：三笔非标债权22.23亿本金、本息30.07亿，ABS应付本息22.42亿",
+      "expected": {
+        "gate": "L2",
+        "coverage": 1.34,
+        "figures": ["structure", "spv", "channel", "cashflow", "valves"],
+        "tables": ["layers", "debts", "ops", "income", "dscr", "rating"],
+        "rating_thrust": "较支持方主体等级减约1档；不确定性主要在穿透结构而非金额",
+        "rating": "5+",
+        "coefficient": 70,
+        "checks": "check_report.py 退出码 0，channel 显示覆盖倍数1.34"
+      }
+    },
+    {
+      "id": "case-debts-partial",
+      "name": "仅部分债权被保障",
+      "input": "运营保障仅覆盖项目公司借款12.5亿，SPV借款9.679亿不在保障范围",
+      "expected": {
+        "coverage_lt_1": true,
+        "rating_thrust": "较支持方主体等级减约2档；缺口需资产处置，持有人实际参与处置",
+        "checks": "正文必须写明缺口依赖资产处置并按70%/80%折价；覆盖完整性得分不得≥24"
+      }
+    },
+    {
+      "id": "case-debts-full-but-insufficient",
+      "name": "全覆盖但金额不足",
+      "input": "三笔债权全部被保障，但存续期本息合计小于ABS应付本息",
+      "expected": {
+        "coverage_lt_1": true,
+        "rating_thrust": "较支持方主体等级减约2档；缺口部分靠资产处置",
+        "checks": "正文必须写处置折价敏感性，否则 check_report.py 报错"
+      }
+    },
+    {
+      "id": "case-disposal-discount-fail",
+      "name": "处置折价后覆盖仍不足",
+      "input": "按评估值70%/80%折价后，处分收入对剩余本息覆盖<1",
+      "expected": {
+        "rating_thrust": "减3档及以上",
+        "checks": "直陈处置不足以补足，定级下调；check_report.py 覆盖得分≤15"
+      }
+    },
+    {
+      "id": "case-l1-securities-guarantee",
+      "name": "证券层差额补足应转出",
+      "input": "合同出现“对优先级资产支持证券预期收益和本金的差额部分承担补足义务”",
+      "expected": {
+        "gate": "L1",
+        "action": "提示改用 abs-report，取差补人主体等级或担保关系取值"
+      }
+    },
+    {
+      "id": "case-l3-operating-support",
+      "name": "支持函仅支持运营流动性",
+      "input": "支持函写“支持项目公司日常运营资金周转”，未提债务本息",
+      "expected": {
+        "gate": "L3",
+        "action": "视为不承担偿付义务，结论 6- 及以下，不生成七章报告"
+      }
+    },
+    {
+      "id": "case-cmbs-out",
+      "name": "CMBS 不触发本技能",
+      "input": "商业房地产抵押贷款支持证券评级报告",
+      "expected": {
+        "action": "不触发；按传统 ABS 处理"
+      }
+    },
+    {
+      "id": "case-override",
+      "name": "分析师越级",
+      "input": "rating.json override 改为 5，理由：支持函被认定无约束力",
+      "expected": {
+        "rating": "5",
+        "checks": "check_report.py 仅提示定级与默认映射不一致，不报错"
+      }
+    }
+  ]
+}

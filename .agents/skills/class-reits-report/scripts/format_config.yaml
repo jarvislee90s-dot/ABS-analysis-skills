@@ -1,0 +1,58 @@
+# ABS结构分析报告格式配置
+
+page:
+  top_margin: 1in
+  bottom_margin: 1in
+  left_margin: 1.2in
+  right_margin: 1.2in
+
+types:
+  report_title:
+    font_name: 黑体
+    font_size: 22pt
+    bold: true
+    align: center
+    line_spacing: 1.5
+    space_before: 0pt
+    space_after: 24pt
+
+  chapter_heading:
+    font_name: 黑体
+    font_size: 16pt
+    bold: true
+    line_spacing: 1.5
+    space_before: 12pt
+    space_after: 6pt
+    keep_with_next: true
+
+  sub_heading:
+    font_name: 黑体
+    font_size: 14pt
+    bold: true
+    line_spacing: 1.5
+    space_before: 6pt
+    space_after: 6pt
+    keep_with_next: true
+
+  body:
+    font_name: 宋体
+    font_size: 12pt
+    bold: false
+    line_spacing: 1.5
+    space_before: 0pt
+    space_after: 6pt
+
+table:
+  style: Table Grid
+  header:
+    font_name: 微软雅黑
+    font_size: 10pt
+    bold: true
+    bg_color: "D9E2F3"
+  cell:
+    font_name: 微软雅黑
+    font_size: 10pt
+    bold: false
+
+image:
+  width: 5.5in

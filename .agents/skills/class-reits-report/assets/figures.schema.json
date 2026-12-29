@@ -1,0 +1,96 @@
+{
+  "structure": {
+    "figsize": [8.0, 5.0],
+    "note": "蓝色实线为设立与资金投放，红色为票据兑付，橙色为信用支持。",
+    "nodes": [
+      {"id": "holders", "label": "票据持有人", "sub": "优先XX亿｜次级XX万", "x": 2, "y": 78, "w": 25, "h": 14, "style": "holder"},
+      {"id": "carrier", "label": "发行载体", "sub": "受托人XXX", "x": 37, "y": 76, "w": 35, "h": 16, "style": "carrier"},
+      {"id": "partnership", "label": "合伙企业", "sub": "A类XX亿｜B类XX亿", "x": 29, "y": 51, "w": 38, "h": 14, "style": "spv"},
+      {"id": "project", "label": "项目公司", "sub": "标的资产", "x": 73, "y": 51, "w": 26, "h": 14, "style": "asset"},
+      {"id": "trust", "label": "单一资金信托", "sub": "信托贷款XX亿", "x": 73, "y": 23, "w": 26, "h": 14, "style": "carrier"},
+      {"id": "operator", "label": "运营保障机构", "sub": "履约支持", "x": 29, "y": 10, "w": 28, "h": 14, "style": "support"},
+      {"id": "group", "label": "集团", "sub": "流动性支持", "x": 2, "y": 10, "w": 22, "h": 14, "style": "support"}
+    ],
+    "edges": [
+      {"from": "holders", "to": "carrier", "label": "认购", "kind": "setup", "offset": 3.4},
+      {"from": "carrier", "to": "holders", "label": "票据本息", "kind": "cash", "offset": -3.4},
+      {"from": "carrier", "to": "partnership", "label": "A类份额", "kind": "setup", "offset": 7.0, "label_pos": 0.25, "ha": "right"},
+      {"from": "partnership", "to": "carrier", "label": "决议后分配", "kind": "cash", "dashed": true, "offset": -7.0, "label_pos": 0.25, "ha": "left"},
+      {"from": "partnership", "to": "project", "label": "股权", "kind": "setup", "label_dy": 3.6},
+      {"from": "trust", "to": "project", "label": "贷款", "kind": "setup", "offset": -5.0},
+      {"from": "project", "to": "trust", "label": "本息", "kind": "neutral", "offset": 5.0},
+      {"from": "trust", "to": "partnership", "label": "信托贷款本息", "kind": "neutral", "curve": -0.15, "ha": "right"},
+      {"from": "operator", "to": "partnership", "label": "运营保障", "kind": "support", "ha": "left"},
+      {"from": "group", "to": "operator", "label": "支持函", "kind": "support", "label_dy": 3.2}
+    ]
+  },
+  "spv": {
+    "enabled": true,
+    "figsize": [8.0, 4.8],
+    "note": "上行为股权链，下行为债权链；两类权利在项目公司汇合。",
+    "nodes": [
+      {"id": "abn", "label": "发行载体", "sub": "信托", "x": 4, "y": 80, "w": 26, "h": 12, "style": "carrier"},
+      {"id": "part", "label": "合伙企业", "sub": "A类｜B类", "x": 44, "y": 80, "w": 32, "h": 12, "style": "spv"},
+      {"id": "equity", "label": "股权 XX亿元", "sub": "持股XX%", "x": 2, "y": 48, "w": 28, "h": 12, "style": "neutral"},
+      {"id": "proj", "label": "项目公司", "sub": "标的资产", "x": 38, "y": 48, "w": 26, "h": 12, "style": "asset"},
+      {"id": "loan", "label": "信托贷款 XX亿元", "sub": "利率假设X%", "x": 72, "y": 48, "w": 26, "h": 12, "style": "neutral"},
+      {"id": "trust", "label": "单一资金信托", "sub": "受托人", "x": 72, "y": 18, "w": 26, "h": 12, "style": "carrier"}
+    ],
+    "edges": [
+      {"from": "abn", "to": "part", "label": "A类份额", "kind": "setup"},
+      {"from": "part", "to": "equity", "label": "出资", "kind": "setup", "ha": "right"},
+      {"from": "equity", "to": "proj", "label": "", "kind": "setup"},
+      {"from": "loan", "to": "proj", "label": "贷款", "kind": "setup", "label_dy": 4.6, "font_size": 7.6},
+      {"from": "trust", "to": "loan", "label": "受托发放", "kind": "setup"}
+    ]
+  },
+  "channel": {
+    "figsize": [8.2, 4.8],
+    "covered_total": 0.0,
+    "abs_total": 0.0,
+    "loan_principals": [0.0, 0.0, 0.0],
+    "principal_total": 0.0,
+    "note": "三笔非标债权合并为X亿元，履约支持补足两处监管账户对外支付义务，最终对应优先级本金。",
+    "nodes": [
+      {"id": "loan1", "label": "借款①", "sub": "金额", "x": 2, "y": 72, "w": 26, "h": 14, "style": "neutral"},
+      {"id": "loan2", "label": "借款②", "sub": "金额", "x": 2, "y": 46, "w": 26, "h": 14, "style": "neutral"},
+      {"id": "loan3", "label": "借款③", "sub": "金额", "x": 2, "y": 20, "w": 26, "h": 14, "style": "neutral"},
+      {"id": "total", "label": "债权合计 X亿元", "sub": "A类80%=Y亿元", "x": 40, "y": 46, "w": 30, "h": 16, "style": "spv"},
+      {"id": "support", "label": "履约支持金", "sub": "补足监管账户对外支付义务", "x": 76, "y": 46, "w": 22, "h": 16, "style": "support", "font_size": 7.2},
+      {"id": "priority", "label": "优先级证券", "sub": "本金X亿元", "x": 40, "y": 14, "w": 30, "h": 14, "style": "holder"}
+    ],
+    "edges": [
+      {"from": "loan1", "to": "total", "label": "债权①", "kind": "setup"},
+      {"from": "loan2", "to": "total", "label": "债权②", "kind": "setup"},
+      {"from": "loan3", "to": "total", "label": "债权③", "kind": "setup"},
+      {"from": "total", "to": "support", "label": "纳入保障", "kind": "support"},
+      {"from": "support", "to": "priority", "label": "逐期补足", "kind": "cash"},
+      {"from": "total", "to": "priority", "label": "A类80%本息", "kind": "cash"}
+    ]
+  },
+  "cashflow": {
+    "figsize": [7.4, 5.9],
+    "note": "每一步的 tag 即该环节可能导致票据不足额的节点。",
+    "steps": [
+      {"actor": "付款方", "desc": "形成项目经营现金流", "tag": "价格、量"},
+      {"actor": "项目公司监管账户", "desc": "收入归集、受监管", "tag": "可被质押冻结"},
+      {"actor": "单一资金信托", "desc": "收本息，先扣税费", "tag": "计划可调整"},
+      {"actor": "合伙企业账户", "desc": "先扣税费与费用，再分配", "tag": "决议前置"},
+      {"actor": "发行载体／托管账户", "desc": "先扣载体费用，再分配", "tag": "费用优先"},
+      {"actor": "登记托管机构→持有人", "desc": "兑付日划付", "tag": "时点错配即迟付"}
+    ]
+  },
+  "valves": {
+    "figsize": [7.4, 6.4],
+    "note": "右侧虚线框内为该环节可援引的合同权利或内部程序；关闭方不违约，承担后果的只有票据。",
+    "items": [
+      {"actor": "集团（AAA）", "duty": "支持函：流动性支持，非保证担保", "nopay": ["不出函／到期不续", "支持函无付款义务"]},
+      {"actor": "运营保障机构", "duty": "履约支持：补足信托贷款本息缺口", "nopay": ["缺口认定争议", "优先收购权可不行使"]},
+      {"actor": "项目公司／信托", "duty": "还款计划可单方、追溯调整", "nopay": ["项目公司不分红", "展期、只付息"]},
+      {"actor": "合伙企业", "duty": "决策委员会／合伙人会议决议分配", "nopay": ["决议不分配", "延迟表决、附条件"]},
+      {"actor": "发行载体", "duty": "凭指令与单据划付，费用优先", "nopay": ["单据不全／费用超支", "账户质押冻结"]},
+      {"actor": "优先级持有人", "duty": "本息兑付（唯一实际违约方）", "nopay": []}
+    ],
+    "result": "结果：票据迟付或不足额"
+  }
+}
